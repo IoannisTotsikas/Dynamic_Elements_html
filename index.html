@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML WEBPAGE</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      padding: 20px;
+      background: linear-gradient(to bottom right, #ffe0f0, #ffc0cb);
+      color: #4b004b;
+    }
+
+    h1, h2 {
+      color: #ff1493;
+      text-shadow: 1px 1px 2px #ff69b4;
+    }
+
+    .section {
+      background-color: #fff0f5;
+      border: 2px dashed #ff69b4;
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px #ffb6c1;
+    }
+
+    input, textarea, select, button {
+      margin-top: 8px;
+      margin-bottom: 8px;
+      padding: 8px;
+      width: 100%;
+      max-width: 400px;
+      border: 2px solid #ff69b4;
+      border-radius: 10px;
+      background-color: #fff0f5;
+      color: #4b004b;
+    }
+
+    button {
+      background: linear-gradient(to right, #ff69b4, #ff1493);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 5px #ff69b4;
+    }
+
+    button:hover {
+      background: #ff1493;
+    }
+
+    #output {
+      background-color: #fff0f5;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #ff69b4;
+      border: 2px dotted #ff69b4;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    td {
+      border: 2px solid #ff69b4;
+      padding: 8px 12px;
+      background-color: #ffe4e1;
+    }
+
+    img {
+      margin-top: 10px;
+      max-width: 100%;
+      border: 3px solid #ff69b4;
+      border-radius: 10px;
+      box-shadow: 0 0 8px #ff69b4;
+    }
+
+    ::placeholder {
+      color: #cc66a0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> HTML WEBPAGE </h1>
+
+  <div class="section">
+    <h2>Add Paragraph</h2>
+    <textarea id="paragraphText" placeholder="Write something sweet..."></textarea><br>
+    <button onclick="addParagraph()">Add</button>
+  </div>
+
+  <div class="section">
+    <h2>Add List</h2>
+    <input id="listItems" placeholder="Write words separated by commas"><br>
+    <select id="listType">
+      <option value="ul">Unordered</option>
+      <option value="ol">Ordered</option>
+    </select><br>
+    <button onclick="addList()">Add</button>
+  </div>
+
+  <div class="section">
+    <h2>Add Table</h2>
+    <input type="number" id="tableRows" placeholder="Rows">
+    <input type="number" id="tableCols" placeholder="Columns"><br>
+    <button onclick="addTable()">Add</button>
+  </div>
+
+  <div class="section">
+    <h2>Add Image</h2>
+    <input type="text" id="imageUrl" placeholder="Image URL">
+    <input type="text" id="imageAlt" placeholder="Image description"><br>
+    <button onclick="addImage()">Add</button>
+  </div>
+
+  <div class="section">
+    <h2>Add Heading</h2>
+    <input type="text" id="headingText" placeholder="Heading text">
+    <select id="headingLevel">
+      <option value="h1">H1</option>
+      <option value="h2">H2</option>
+      <option value="h3">H3</option>
+      <option value="h4">H4</option>
+      <option value="h5">H5</option>
+      <option value="h6">H6</option>
+    </select><br>
+    <button onclick="addHeading()">Add</button>
+  </div>
+
+  <h2>✨ Output ✨</h2>
+  <div id="output"></div>
+
+  <script>
+    function addParagraph() {
+      const text = document.getElementById('paragraphText').value.trim();
+      if (text === '') return;
+      const p = document.createElement('p');
+      p.textContent = text;
+      document.getElementById('output').appendChild(p);
+    }
+
+    function addList() {
+      const items = document.getElementById('listItems').value.split(',');
+      const type = document.getElementById('listType').value;
+      if (items.length === 0 || items[0].trim() === '') return;
+      const list = document.createElement(type);
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.trim();
+        list.appendChild(li);
+      });
+      document.getElementById('output').appendChild(list);
+    }
+
+    function addTable() {
+      const rows = parseInt(document.getElementById('tableRows').value);
+      const cols = parseInt(document.getElementById('tableCols').value);
+      if (isNaN(rows) || isNaN(cols) || rows < 1 || cols < 1) return;
+
+      const table = document.createElement('table');
+      for (let i = 0; i < rows; i++) {
+        const tr = document.createElement('tr');
+        for (let j = 0; j < cols; j++) {
+          const td = document.createElement('td');
+          td.textContent = `💅 Cell ${i + 1}-${j + 1}`;
+          tr.appendChild(td);
+        }
+        table.appendChild(tr);
+      }
+      document.getElementById('output').appendChild(table);
+    }
+
+    function addImage() {
+      const url = document.getElementById('imageUrl').value.trim();
+      const alt = document.getElementById('imageAlt').value.trim();
+      if (!url) return;
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = alt || 'Image';
+      document.getElementById('output').appendChild(img);
+    }
+
+    function addHeading() {
+      const text = document.getElementById('headingText').value.trim();
+      const level = document.getElementById('headingLevel').value;
+      if (!text) return;
+      const heading = document.createElement(level);
+      heading.textContent = text;
+      document.getElementById('output').appendChild(heading);
+    }
+  </script>
+
+</body>
+</html>
